@@ -1,0 +1,13 @@
+torch>=2.1.0
+transformers>=4.35.0
+sentencepiece
+accelerate
+ffmpeg-python
+whisper
+flask>=3.0.0
+requests>=2.31.0
+langdetect>=1.0.9
+deep-translator>=1.11.4
+elevenlabs>=1.3.1
+gTTS>=2.5.1
+pyttsx3>=2.98

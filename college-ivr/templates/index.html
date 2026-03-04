@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>College Voice Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+  </head>
+  <body>
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+
+    <main class="app-shell">
+      <section class="panel hero">
+        <p class="chip">Virtual Voice Agent</p>
+        <h1>Campus Assistant Dashboard</h1>
+        <p class="subtext">
+          Talk live, upload audio, or type a question. Get quick responses across English and major Indian languages.
+        </p>
+      </section>
+
+      <section class="panel controls">
+        <div class="control-row">
+          <label for="language">Reply language</label>
+          <select id="language">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="kn">Kannada</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label class="inline-toggle" for="audioReplyToggle">
+            <input id="audioReplyToggle" type="checkbox" />
+            <span>Generate audio reply (slower, keep off for faster responses)</span>
+          </label>
+        </div>
+
+        <div class="control-grid">
+          <article class="tool-card">
+            <h2>Live Microphone</h2>
+            <p>Speak directly to the assistant.</p>
+            <div class="action-row">
+              <button id="recordBtn" class="btn btn-primary">Start Recording</button>
+              <span id="recordState" class="state-pill">Idle</span>
+            </div>
+          </article>
+
+          <article class="tool-card">
+            <h2>Upload Audio File</h2>
+            <p>Supported: wav, mp3, webm, m4a.</p>
+            <div class="upload-wrap">
+              <input id="fileInput" type="file" accept="audio/*" />
+              <button id="uploadBtn" class="btn">Upload & Process</button>
+            </div>
+            <span id="fileInfo" class="hint">No file selected.</span>
+          </article>
+
+          <article class="tool-card full-width">
+            <h2>Type Question</h2>
+            <div class="text-wrap">
+              <input id="textInput" type="text" placeholder="Ask about admissions, fees, departments..." />
+              <button id="sendTextBtn" class="btn">Send</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel results">
+        <div class="result-head">
+          <h2>Assistant Output</h2>
+          <span id="requestStatus" class="hint">Ready</span>
+        </div>
+
+        <div class="result-grid">
+          <article class="result-block">
+            <h3>User Transcript</h3>
+            <p id="transcript">Waiting for input...</p>
+          </article>
+          <article class="result-block">
+            <h3>Assistant Response</h3>
+            <p id="response">No response yet.</p>
+          </article>
+        </div>
+
+        <div class="meta">
+          <span>Detected: <strong id="detectedLang">-</strong></span>
+          <span>Reply: <strong id="replyLang">-</strong></span>
+        </div>
+
+        <audio id="replyAudio" controls></audio>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
